@@ -1,0 +1,116 @@
+syntax = "proto3";
+
+package com.binance.protobuf;
+
+option java_package = "com.binance.common.protobuf";
+option java_multiple_files = true;
+
+// ========== 资产服务 ==========
+service AssetService {
+  rpc Freeze(FreezeRequest) returns (FreezeResponse);
+  rpc Confirm(ConfirmRequest) returns (ConfirmResponse);
+  rpc Cancel(CancelRequest) returns (CancelResponse);
+  rpc QueryAsset(QueryAssetRequest) returns (QueryAssetResponse);
+}
+
+message FreezeRequest {
+  int64 user_id = 1;
+  string currency = 2;      // 使用字符串避免精度丢失
+  string amount = 3;
+  int64 order_id = 4;
+}
+
+message FreezeResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ConfirmRequest {
+  int64 user_id = 1;
+  string currency = 2;
+  string amount = 3;
+  int64 order_id = 4;
+}
+
+message ConfirmResponse {
+  bool success = 1;
+}
+
+message CancelRequest {
+  int64 user_id = 1;
+  string currency = 2;
+  string amount = 3;
+  int64 order_id = 4;
+}
+
+message CancelResponse {
+  bool success = 1;
+}
+
+message QueryAssetRequest {
+  int64 user_id = 1;
+  string currency = 2;
+}
+
+message QueryAssetResponse {
+  string currency = 1;
+  string available = 2;
+  string frozen = 3;
+}
+
+// ========== 订单相关 ==========
+enum OrderSide {
+  BUY = 0;
+  SELL = 1;
+}
+
+enum OrderType {
+  LIMIT = 0;
+  MARKET = 1;
+}
+
+enum OrderStatus {
+  NEW = 0;
+  PARTIALLY_FILLED = 1;
+  FILLED = 2;
+  CANCELED = 3;
+  REJECTED = 4;
+}
+
+// ========== 成交记录 ==========
+message Trade {
+  int64 trade_id = 1;
+  string symbol = 2;
+  string price = 3;
+  string quantity = 4;
+  string quote_quantity = 5;
+  int64 trade_time = 6;
+  bool is_buyer_maker = 7;
+}
+
+// ========== 行情推送 ==========
+message DepthUpdate {
+  string symbol = 1;
+  int64 last_update_id = 2;
+  repeated PriceLevel bids = 3;
+  repeated PriceLevel asks = 4;
+}
+
+message PriceLevel {
+  string price = 1;
+  string quantity = 2;
+}
+
+message Kline {
+  string symbol = 1;
+  string interval = 2;
+  int64 open_time = 3;
+  int64 close_time = 4;
+  string open = 5;
+  string high = 6;
+  string low = 7;
+  string close = 8;
+  string volume = 9;
+  string quote_volume = 10;
+  int32 trades = 11;
+}
