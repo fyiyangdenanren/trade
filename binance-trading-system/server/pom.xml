@@ -14,7 +14,6 @@
     <modules>
         <module>common/common-core</module>
         <module>common/common-protobuf</module>
-        <module>common/common-security</module>
         <module>gateway</module>
         <module>services/user-service</module>
         <module>services/asset-service</module>

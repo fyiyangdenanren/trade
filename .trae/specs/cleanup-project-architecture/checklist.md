@@ -1,0 +1,5 @@
+- [x] `common-security` 目录已被完全删除
+- [x] 父 POM 中不再包含 `common-security` 模块引用
+- [x] `user-service/pom.xml` 中不再包含 `common-security` 依赖
+- [x] 根目录 `spec.md` 已被删除
+- [x] 父 POM 的 modules 列表与磁盘实际模块目录一致
