@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve } from 'path'
+import { mockPlugin } from './src/mock/plugin'
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), mockPlugin()],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
@@ -11,11 +12,8 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    // Mock 模式下无需代理到后端
     proxy: {
-      '/api': {
-        target: 'http://localhost:8080',
-        changeOrigin: true,
-      },
       '/ws': {
         target: 'ws://localhost:8080',
         ws: true,

@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
-import { WS_URL } from '@/utils/constants';
+import { WS_URL, MOCK_MODE } from '@/utils/constants';
 
 type MessageHandler = (data: Record<string, unknown>) => void;
 
@@ -48,6 +48,9 @@ export function useWebSocket() {
   }, []);
 
   const connect = useCallback(() => {
+    // Mock 模式下不连接 WebSocket
+    if (MOCK_MODE) return;
+
     if (
       wsRef.current?.readyState === WebSocket.OPEN ||
       wsRef.current?.readyState === WebSocket.CONNECTING

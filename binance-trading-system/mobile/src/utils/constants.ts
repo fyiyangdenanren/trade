@@ -37,6 +37,8 @@ export const KLINE_INTERVALS: { key: KlineInterval; label: string }[] = [
   { key: '1M', label: '1M' },
 ];
 
+export const MOCK_MODE = true
+
 export const WS_URL = 'wss://stream.binance.com:9443/ws';
 
 export const API_BASE_URL = 'http://10.0.2.2:8080/api';

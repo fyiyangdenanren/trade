@@ -2,6 +2,7 @@ import axios, { AxiosInstance, InternalAxiosRequestConfig, AxiosResponse } from 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_BASE_URL, AUTH_TOKEN_KEY } from '@/utils/constants';
 import { generateSignature } from '@/utils/signature';
+import { installMockAdapter } from '@/mock/adapter';
 
 const request: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
@@ -10,6 +11,9 @@ const request: AxiosInstance = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+// 安装 Mock 适配器 — 拦截所有 API 请求返回模拟数据
+installMockAdapter(request);
 
 // Request interceptor
 request.interceptors.request.use(
