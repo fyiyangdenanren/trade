@@ -1,0 +1,82 @@
+:root {
+  /* Background Colors */
+  --color-bg-primary: #0B0E11;
+  --color-bg-secondary: #1E2329;
+  --color-bg-tertiary: #2B3139;
+  --color-bg-hover: #353C45;
+
+  /* Border Colors */
+  --color-border: #2B3139;
+  --color-border-light: #3B434D;
+
+  /* Text Colors */
+  --color-text-primary: #EAECEF;
+  --color-text-secondary: #848E9C;
+  --color-text-tertiary: #5E6673;
+  --color-text-disabled: #3B434D;
+
+  /* Accent Colors */
+  --color-green: #0ECB81;
+  --color-green-bg: rgba(14, 203, 129, 0.1);
+  --color-green-hover: #0AB870;
+  --color-red: #F6465D;
+  --color-red-bg: rgba(246, 70, 93, 0.1);
+  --color-red-hover: #E03A4E;
+  --color-yellow: #F0B90B;
+  --color-yellow-bg: rgba(240, 185, 11, 0.1);
+  --color-blue: #1E90FF;
+  --color-blue-bg: rgba(30, 144, 255, 0.1);
+  --color-blue-hover: #1A7DE6;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --spacing-4xl: 40px;
+
+  /* Font Sizes */
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 18px;
+  --font-size-3xl: 20px;
+  --font-size-4xl: 24px;
+  --font-size-5xl: 28px;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 8px 32px rgba(0, 0, 0, 0.6);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s ease;
+
+  /* Layout */
+  --header-height: 48px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 48px;
+  --order-panel-width: 280px;
+}
